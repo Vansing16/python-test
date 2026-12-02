@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Storefront Portal · Cloud Services Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <span class="logo">🚀</span>
+        <h1>Storefront Microservices Portal</h1>
+      </div>
+      <div class="system-status" id="system-status">
+        <span class="status-indicator status-unknown">Checking Backend Status...</span>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <!-- Service 1: Users Card -->
+      <section class="card">
+        <div class="card-header">
+          <h2>👥 Users Service (Port 8080 / svc 80)</h2>
+          <button class="btn btn-sm" id="btn-refresh-users">Refresh</button>
+        </div>
+        <div class="card-body">
+          <ul class="data-list" id="users-list">
+            <li class="empty-state">Loading users...</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Service 2: Products Catalog Card -->
+      <section class="card">
+        <div class="card-header">
+          <h2>📦 Product Catalog Service (Port 8080 / svc 80)</h2>
+          <button class="btn btn-sm" id="btn-refresh-products">Refresh</button>
+        </div>
+        <div class="card-body">
+          <ul class="data-list" id="products-list">
+            <li class="empty-state">Loading products...</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Service 3: Orders Processing Card -->
+      <section class="card span-2">
+        <div class="card-header">
+          <h2>🛒 Orders Processing Service (Port 8080 / svc 80)</h2>
+          <button class="btn btn-sm" id="btn-refresh-orders">Refresh</button>
+        </div>
+        <div class="card-body">
+          <div class="order-actions">
+            <button class="btn btn-primary" id="btn-create-sample-order">+ Place Sample Order</button>
+          </div>
+          <table class="data-table" id="orders-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>User ID</th>
+                <th>Items Count</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Created At</th>
+              </tr>
+            </thead>
+            <tbody id="orders-list">
+              <tr>
+                <td colspan="6" class="text-center">Loading orders...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Continuous Delivery Architecture · Connected to Python Microservices</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

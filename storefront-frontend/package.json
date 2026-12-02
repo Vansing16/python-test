@@ -1,0 +1,14 @@
+{
+  "name": "storefront-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Storefront Web Portal calling User, Product, and Order microservices",
+  "main": "src/app.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/build.js"
+  },
+  "keywords": ["storefront", "microservices", "frontend"],
+  "author": "Platform Engineering",
+  "license": "UNLICENSED"
+}

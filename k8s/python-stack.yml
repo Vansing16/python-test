@@ -1,7 +1,13 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: python-app
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: user-service
+  namespace: python-app
   labels:
     app: user-service
 spec:
@@ -51,6 +57,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: user-service
+  namespace: python-app
   labels:
     app: user-service
 spec:
@@ -67,6 +74,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: product-service
+  namespace: python-app
   labels:
     app: product-service
 spec:
@@ -116,6 +124,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: product-service
+  namespace: python-app
   labels:
     app: product-service
 spec:
@@ -132,6 +141,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: order-service
+  namespace: python-app
   labels:
     app: order-service
 spec:
@@ -181,6 +191,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: order-service
+  namespace: python-app
   labels:
     app: order-service
 spec:
@@ -197,6 +208,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: storefront-frontend
+  namespace: python-app
   labels:
     app: storefront-frontend
 spec:
@@ -243,6 +255,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: storefront-frontend
+  namespace: python-app
   labels:
     app: storefront-frontend
 spec:
@@ -259,10 +272,12 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: storefront-frontend
+  namespace: python-app
 spec:
   ingressClassName: nginx
   rules:
-    - http:
+    - host: python.local
+      http:
         paths:
           - path: /api/v1/users
             pathType: Prefix

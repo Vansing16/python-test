@@ -22,7 +22,7 @@ spec:
         tier: user-backend-service
     spec:
       imagePullSecrets:
-        - name: vm-reg-cred
+        - name: regcred
       containers:
         - name: user-service
           image: 192.168.10.220:5000/python-user-service:v1
@@ -89,7 +89,7 @@ spec:
         tier: product-backend-service
     spec:
       imagePullSecrets:
-        - name: vm-reg-cred
+        - name: regcred
       containers:
         - name: product-service
           image: 192.168.10.220:5000/python-product-service:v1
@@ -156,7 +156,7 @@ spec:
         tier: order-backend-service
     spec:
       imagePullSecrets:
-        - name: vm-reg-cred
+        - name: regcred
       containers:
         - name: order-service
           image: 192.168.10.220:5000/python-order-service:v1
@@ -223,7 +223,7 @@ spec:
         tier: frontend
     spec:
       imagePullSecrets:
-        - name: vm-reg-cred
+        - name: regcred
       containers:
         - name: storefront-frontend
           image: 192.168.10.220:5000/python-storefront-frontend:v1
